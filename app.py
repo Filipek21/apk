@@ -2,8 +2,10 @@ from flask import Flask, jsonify, request
 import requests
 import threading
 import time
+from flask_cors import CORS
 
 app = Flask(__name__)
+CORS(app)  # <--- 2. DODAJ TO (odblokowuje dostęp dla aplikacji mobilnej)
 
 API_URL = "https://ministranci.replit.dev/api"
 USER_SETTINGS = {
